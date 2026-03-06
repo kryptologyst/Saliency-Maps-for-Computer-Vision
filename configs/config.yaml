@@ -1,0 +1,80 @@
+# Configuration for Saliency Maps XAI Project
+
+# Model configuration
+model:
+  name: "resnet50"
+  pretrained: true
+  num_classes: 1000
+  input_size: [224, 224]
+
+# Data configuration
+data:
+  batch_size: 32
+  num_workers: 4
+  image_size: [224, 224]
+  normalize:
+    mean: [0.485, 0.456, 0.406]
+    std: [0.229, 0.224, 0.225]
+
+# Saliency methods configuration
+saliency_methods:
+  vanilla_gradients:
+    enabled: true
+    baseline: "zero"
+  
+  grad_cam:
+    enabled: true
+    target_layers: ["layer4"]
+  
+  grad_cam_plus_plus:
+    enabled: true
+    target_layers: ["layer4"]
+  
+  integrated_gradients:
+    enabled: true
+    steps: 50
+    baseline: "zero"
+  
+  smoothgrad:
+    enabled: true
+    n_samples: 25
+    noise_level: 0.1
+  
+  guided_backprop:
+    enabled: true
+
+# Evaluation configuration
+evaluation:
+  faithfulness:
+    deletion_curve: true
+    insertion_curve: true
+    n_points: 20
+  
+  stability:
+    n_runs: 5
+    noise_levels: [0.01, 0.05, 0.1]
+  
+  sanity_checks:
+    randomization_test: true
+    parameter_randomization: true
+
+# Visualization configuration
+visualization:
+  colormap: "jet"
+  alpha: 0.6
+  figsize: [12, 6]
+  save_format: "png"
+  dpi: 300
+
+# Device configuration
+device: "auto"  # auto, cuda, mps, cpu
+
+# Random seed
+seed: 42
+
+# Paths
+paths:
+  data_dir: "data"
+  assets_dir: "assets"
+  models_dir: "models"
+  logs_dir: "logs"
